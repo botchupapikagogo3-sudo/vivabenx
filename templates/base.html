@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VivaBenx • Áreas Comuns</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-200">
+  <header class="bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="h-10 w-auto" alt="Logo">
+      <div class="flex-1">
+        <h1 class="font-semibold text-slate-800">VivaBenx • Gestão de Áreas</h1>
+        <p class="text-xs text-slate-500">Reservas • Check-list • Irregularidades • Histórico</p>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a href="{{ url_for('index') }}" class="px-3 py-2 rounded-xl hover:scale-105 transition text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-gauge"></i> <span class="hidden sm:inline">Dashboard</span></a>
+        <a href="{{ url_for('areas') }}" class="px-3 py-2 rounded-xl hover:scale-105 transition text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-vector-square"></i> <span class="hidden sm:inline">Áreas</span></a>
+        <a href="{{ url_for('reservations') }}" class="px-3 py-2 rounded-xl hover:scale-105 transition text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-calendar-check"></i> <span class="hidden sm:inline">Reservas</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for category, message in messages %}
+            <div class="fade-up px-4 py-3 rounded-xl border shadow-soft
+                        {% if category == 'success' %} bg-green-50 border-green-200 text-green-800
+                        {% elif category == 'error' %} bg-red-50 border-red-200 text-red-800
+                        {% else %} bg-slate-50 border-slate-200 text-slate-800 {% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 pb-6">
+    &copy; {{ 2025 }} VivaBenx • Sistema de Áreas Comuns
+  </footer>
+</body>
+</html>

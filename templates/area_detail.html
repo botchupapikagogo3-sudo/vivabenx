@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-5">
+  <div class="lg:col-span-2 p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <h2 class="font-semibold text-lg mb-1">{{ area.name }}</h2>
+    <div class="text-sm text-slate-600 mb-3">{{ area.description }}</div>
+
+    <div class="mb-4">
+      <h3 class="font-semibold mb-2"><i class="fa-solid fa-list-check mr-2"></i>Itens do check-list</h3>
+      <div class="space-y-2">
+        {% for item in area.checklist_items %}
+          <label class="flex items-center gap-2 p-2 rounded-lg border hover:bg-slate-50">
+            <input type="checkbox" class="w-4 h-4 rounded border-slate-300">
+            <span class="text-sm">{{ item }}</span>
+          </label>
+        {% else %}
+          <div class="text-slate-500 text-sm">Sem itens definidos.</div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <form method="post" action="{{ url_for('area_add_item', area_id=area._id) }}" class="flex gap-2">
+      <input name="item" placeholder="Novo item do check-list" class="flex-1 px-4 py-3 rounded-xl border outline-none">
+      <button class="px-4 py-3 rounded-xl bg-emerald-600 text-white hover:scale-105 transition"><i class="fa-solid fa-plus mr-2"></i>Adicionar</button>
+    </form>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <h3 class="font-semibold mb-3"><i class="fa-solid fa-calendar-check mr-2"></i>Reservas desta área</h3>
+    <div class="space-y-3 max-h-[520px] overflow-auto pr-1">
+      {% for r in area_reservations %}
+        <div class="p-3 rounded-xl border text-sm">
+          <div><span class="text-slate-500">Usuário:</span> {{ r.user_name }}</div>
+          <div><span class="text-slate-500">Período:</span> {{ r.start_dt }} — {{ r.end_dt }}</div>
+          <a href="{{ url_for('reservation_detail', res_id=r._id) }}" class="mt-2 inline-block px-3 py-2 rounded-lg bg-blue-600 text-white hover:scale-105 transition"><i class="fa-solid fa-eye mr-1"></i>Detalhes</a>
+        </div>
+      {% else %}
+        <div class="text-slate-500">Ainda sem reservas nesta área.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

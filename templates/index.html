@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid sm:grid-cols-3 gap-4">
+  <div class="fade-up p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <div class="text-slate-500 text-sm">Áreas</div>
+    <div class="text-3xl font-semibold">{{ areas_count }}</div>
+  </div>
+  <div class="fade-up p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <div class="text-slate-500 text-sm">Reservas</div>
+    <div class="text-3xl font-semibold">{{ reservations_count }}</div>
+  </div>
+  <div class="fade-up p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <div class="text-slate-500 text-sm">Check-lists</div>
+    <div class="text-3xl font-semibold">{{ inspections_count }}</div>
+  </div>
+</div>
+
+<div class="mt-6 p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+  <div class="flex items-center justify-between mb-3">
+    <h2 class="font-semibold text-lg"><i class="fa-solid fa-clock-rotate-left mr-2"></i>Reservas recentes</h2>
+    <a href="{{ url_for('reservations') }}" class="text-sm text-blue-700 hover:underline">ver todas</a>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-slate-500">
+          <th class="py-2">Área</th>
+          <th class="py-2">Usuário</th>
+          <th class="py-2">Início</th>
+          <th class="py-2">Término</th>
+          <th class="py-2"></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in recent_reservations %}
+        <tr class="border-t">
+          <td class="py-2">{{ r.area_name }}</td>
+          <td class="py-2">{{ r.user_name }}</td>
+          <td class="py-2">{{ r.start_dt }}</td>
+          <td class="py-2">{{ r.end_dt }}</td>
+          <td class="py-2 text-right">
+            <a href="{{ url_for('reservation_detail', res_id=r._id) }}" class="px-3 py-1 rounded-lg bg-blue-600 text-white hover:scale-105 transition inline-flex items-center gap-1"><i class="fa-solid fa-eye"></i>Detalhes</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="py-4 text-slate-500">Sem reservas ainda.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

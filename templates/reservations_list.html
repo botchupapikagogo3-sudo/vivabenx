@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-5">
+  <div class="p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <h2 class="font-semibold text-lg mb-3"><i class="fa-solid fa-paper-plane mr-2"></i>Solicitar reserva</h2>
+    <form method="post" class="space-y-3">
+      <label class="block">
+        <span class="text-sm text-slate-600">Área</span>
+        <select name="area_id" required class="w-full px-4 py-3 rounded-xl border outline-none">
+          <option value="">Selecione</option>
+          {% for a in areas %}
+          <option value="{{ a._id }}">{{ a.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <input name="user_name" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border outline-none">
+        <input name="user_email" type="email" required placeholder="Seu e-mail" class="w-full px-4 py-3 rounded-xl border outline-none">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <input name="start_dt" type="datetime-local" required class="w-full px-4 py-3 rounded-xl border outline-none">
+        <input name="end_dt" type="datetime-local" required class="w-full px-4 py-3 rounded-xl border outline-none">
+      </div>
+      <button class="px-4 py-3 rounded-xl bg-blue-600 text-white hover:scale-105 transition"><i class="fa-solid fa-calendar-plus mr-2"></i>Registrar</button>
+    </form>
+  </div>
+
+  <div class="p-5 rounded-2xl bg-white/80 backdrop-blur border shadow-soft">
+    <h2 class="font-semibold text-lg mb-3"><i class="fa-solid fa-calendar-days mr-2"></i>Reservas</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-slate-500">
+            <th class="py-2">Área</th>
+            <th class="py-2">Usuário</th>
+            <th class="py-2">Início</th>
+            <th class="py-2">Término</th>
+            <th class="py-2"></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in reservations %}
+          <tr class="border-t">
+            <td class="py-2">{{ r.area_name }}</td>
+            <td class="py-2">{{ r.user_name }}</td>
+            <td class="py-2">{{ r.start_dt }}</td>
+            <td class="py-2">{{ r.end_dt }}</td>
+            <td class="py-2 text-right">
+              <a href="{{ url_for('reservation_detail', res_id=r._id) }}" class="px-3 py-1 rounded-lg bg-blue-600 text-white hover:scale-105 transition inline-flex items-center gap-1"><i class="fa-solid fa-eye"></i>Detalhes</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="py-4 text-slate-500">Sem reservas cadastradas.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
